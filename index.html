@@ -67,7 +67,7 @@ button.primary{background:linear-gradient(120deg,#087cff,#2456d7);border-color:#
 </style></head>
 <body><main class="app">
 <header><div><div class="logo">XROS LIFE</div><div class="sub">YOUR LIFE. YOUR RULES.</div></div><div class="pill">● LIFE SIMULATOR</div></header>
-<div class="stats"><div class="stat"><small>БАЛАНС</small><b id="money">1 200 €</b></div><div class="stat"><small>ДЕНЬ</small><b id="day">01</b></div><div class="stat"><small>ЕНЕРГІЯ</small><b id="energyText">85%</b><div class="energy"><span id="energyBar" style="width:85%"></span></div></div></div>
+<div class="stats"><div class="stat"><small>БАЛАНС</small><b id="money">0 €</b></div><div class="stat"><small>ДЕНЬ</small><b id="day">01</b></div><div class="stat"><small>ЕНЕРГІЯ</small><b id="energyText">85%</b><div class="energy"><span id="energyBar" style="width:85%"></span></div></div></div>
 <section class="scene"><div class="window"><div class="skyline"></div><div class="cityglow"></div></div><div class="room"></div><div class="sofa"></div><div class="plant"></div><div class="scene-label">⌂ МОЯ КВАРТИРА · РАНОК</div>
 <div class="character"><svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Персонаж Макс">
 <defs>
@@ -121,16 +121,37 @@ button.primary{background:linear-gradient(120deg,#087cff,#2456d7);border-color:#
 <nav class="nav"><button class="active" data-tab="home"><span>⌂</span>Головна</button><button data-tab="work"><span>▣</span>Робота</button><button data-tab="shop"><span>◇</span>Магазин</button><button data-tab="profile"><span>☺</span>Профіль</button><button data-tab="settings"><span>⚙</span>Налаштування</button></nav>
 </main><div class="toast" id="toast"></div>
 <script>
-let money=1200,energy=85,day=1,job="Початківець",missionDone=false;
+const SAVE_KEY="xros_life_save_v2";
+const defaults={money:0,energy:100,day:1,job:"Без роботи",level:1,xp:0,missionDone:false,shiftsToday:0,owned:[]};
+let state={...defaults};
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(saved&&saved.version===2)state={...defaults,...saved.data};}catch(e){}
+let {money,energy,day,job,level,xp,missionDone,shiftsToday,owned}=state;
 const $=id=>document.getElementById(id);
-function render(){ $("money").textContent=money.toLocaleString("uk-UA")+" €";$("day").textContent=String(day).padStart(2,"0");$("energyText").textContent=energy+"%";$("energySmall").textContent=energy+" / 100";$("energyBar").style.width=energy+"%";$("jobLabel").textContent=job+" · Рівень 1";$("mood").textContent=energy<30?"😴 Макс втомився":energy>75?"😊 Гарний настрій":"🙂 Нормальний настрій";}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:2,data:{money,energy,day,job,level,xp,missionDone,shiftsToday,owned}}));}catch(e){}}
+function render(){
+ $("money").textContent=money.toLocaleString("uk-UA")+" €";$("day").textContent=String(day).padStart(2,"0");
+ $("energyText").textContent=energy+"%";$("energySmall").textContent=energy+" / 100";$("energyBar").style.width=energy+"%";
+ $("jobLabel").textContent=job+" · Рівень "+level;
+ $("mood").textContent=energy<25?"😴 Макс дуже втомився":energy<55?"🙂 Максу потрібен відпочинок":"😊 Гарний настрій";save();
+}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
-function work(){if(energy<20)return toast("Максу потрібно відпочити.");money+=250;energy-=20;job="Працівник";render();toast("Зміна завершена: +250 €");}
-function rest(){energy=Math.min(100,energy+30);render();toast("Макс відпочив. Енергія відновлена.");}
-function mission(){if(missionDone)return toast("Завдання вже виконано.");if(money<1450)return toast("Спочатку зароби 250 € на роботі.");money+=150;missionDone=true;render();toast("Завдання виконано: бонус +150 €");}
-function nextDay(){day++;energy=Math.min(100,energy+20);render();toast("Новий день почався!");}
-const panels={home:'<div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="actions"><button class="primary" onclick="work()">💼 Піти на роботу</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div></div>',work:'<div class="section"><h3>РОБОТА ТА КАРʼЄРА</h3><div class="card"><div><b>Працівник магазину</b><small>250 € за зміну · 20 енергії</small></div><button onclick="work()">Працювати</button></div><div class="card"><div><b>Дизайнер</b><small>400 € за зміну · поки недоступно</small></div><button disabled>Закрито</button></div></div>',shop:'<div class="section"><h3>МАГАЗИН</h3><div class="card"><div><b>Стильний одяг</b><small>500 €</small></div><button onclick="buy(500,\'Новий одяг придбано!\')">Купити</button></div><div class="card"><div><b>Перший автомобіль</b><small>8 000 €</small></div><button disabled>Пізніше</button></div><div class="card"><div><b>Квартира з видом на місто</b><small>15 000 €</small></div><button disabled>Пізніше</button></div></div>',profile:'<div class="section"><h3>ПРОФІЛЬ МАКСА</h3><div class="card"><div><b>Макс</b><small>Початок великої історії</small></div><span>⭐ 1 рівень</span></div><div class="card"><div><b>Мета</b><small>Стати успішним і побудувати власне життя</small></div>🎯</div></div>',settings:'<div class="section"><h3>НАЛАШТУВАННЯ</h3><div class="card"><div><b>Звук</b><small>Ігрові звуки</small></div><button onclick="toast(\'Налаштування звуку додамо пізніше\')">Налаштувати</button></div><div class="card"><div><b>Мова</b><small>Українська</small></div><span>UA</span></div></div>'};
-function buy(cost,msg){if(money<cost)return toast("Недостатньо грошей.");money-=cost;render();toast(msg);}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("panel").innerHTML=panels[b.dataset.tab];}));
-render();
+const jobs=[{name:"Розклеювач оголошень",pay:120,cost:12,xp:25,unlock:1},{name:"Працівник магазину",pay:220,cost:20,xp:35,unlock:1},{name:"Курʼєр",pay:320,cost:28,xp:45,unlock:2},{name:"Графічний дизайнер",pay:480,cost:35,xp:60,unlock:3}];
+function addXP(n){xp+=n;while(xp>=level*100){xp-=level*100;level++;toast("Новий рівень! Тепер рівень "+level);}}
+function doWork(i){const j=jobs[i];if(level<j.unlock)return toast("Потрібен "+j.unlock+" рівень.");if(energy<j.cost)return toast("Недостатньо енергії. Відпочинь.");money+=j.pay;energy-=j.cost;shiftsToday++;job=j.name;addXP(j.xp);render();toast("Зміна завершена: +"+j.pay+" € · +"+j.xp+" XP");}
+function work(){doWork(1)}
+function rest(){if(energy>=100)return toast("Енергія вже повна.");energy=Math.min(100,energy+35);render();toast("Відпочинок: +35 енергії.");}
+function mission(){if(missionDone)return toast("Завдання дня вже виконано.");if(shiftsToday<1)return toast("Спочатку виконай хоча б одну робочу зміну.");money+=150;missionDone=true;addXP(30);render();toast("Завдання виконано: +150 € та +30 XP!");}
+function nextDay(){day++;money=Math.max(0,money-25);energy=Math.min(100,energy+45);missionDone=false;shiftsToday=0;render();toast("Новий день! Побутові витрати: 25 € · Енергія +45.");}
+function buy(cost,msg,item){if(owned.includes(item))return toast("Це вже придбано.");if(money<cost)return toast("Недостатньо грошей.");money-=cost;owned.push(item);render();toast(msg);}
+const panels={
+home:'<div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="card"><div><b>Рівень '+level+' · '+xp+'/'+(level*100)+' XP</b><small>Працюй і виконуй завдання, щоб розвиватися.</small></div><b>⭐</b></div><div class="actions"><button class="primary" onclick="work()">💼 Працювати</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div><div class="muted">Порада: почни з простої роботи. За кожен новий день списується 25 € на базові витрати.</div></div>',
+work:'<div class="section"><h3>РОБОТА ТА КАРʼЄРА</h3><div class="muted">Виконуй зміни, отримуй зарплату та досвід. Кращі професії відкриваються з новим рівнем.</div>'+jobs.map((j,i)=>'<div class="card"><div><b>'+j.name+'</b><small>+'+j.pay+' € за зміну · '+j.cost+' енергії · +'+j.xp+' XP'+(level<j.unlock?' · Відкриється на '+j.unlock+' рівні':'')+'</small></div><button '+(level<j.unlock?'disabled':'')+' onclick="doWork('+i+')">'+(level<j.unlock?'Закрито':'Працювати')+'</button></div>').join('')+'</div>',
+shop:'<div class="section"><h3>МАГАЗИН</h3><div class="card"><div><b>Новий комплект одягу</b><small>500 € · '+(owned.includes("clothes")?"Придбано":"Зміни стиль Макса")+'</small></div><button onclick="buy(500,\'Новий одяг придбано!\',\'clothes\')">'+(owned.includes("clothes")?"Є":"Купити")+'</button></div><div class="card"><div><b>Перший автомобіль</b><small>8 000 € · Власний транспорт</small></div><button onclick="buy(8000,\'Автомобіль придбано!\',\'car\')">'+(owned.includes("car")?"Є":"Купити")+'</button></div><div class="card"><div><b>Квартира з видом на місто</b><small>15 000 € · Нове житло</small></div><button onclick="buy(15000,\'Нову квартиру придбано!\',\'apartment\')">'+(owned.includes("apartment")?"Є":"Купити")+'</button></div></div>',
+profile:'<div class="section"><h3>ПРОФІЛЬ МАКСА</h3><div class="card"><div><b>Макс · Рівень '+level+'</b><small>'+job+' · '+xp+'/'+(level*100)+' XP до наступного рівня</small></div><span>⭐</span></div><div class="card"><div><b>Заощадження</b><small>Твій поточний баланс</small></div><b>'+money.toLocaleString("uk-UA")+' €</b></div><div class="card"><div><b>Придбане майно</b><small>'+(owned.length?owned.length+" покупок":"Поки нічого немає")+'</small></div>◇</div></div>',
+settings:'<div class="section"><h3>НАЛАШТУВАННЯ</h3><div class="card"><div><b>Збереження прогресу</b><small>Гра автоматично зберігається на цьому пристрої.</small></div><span>✓</span></div><div class="card"><div><b>Мова</b><small>Українська</small></div><span>UA</span></div><div class="card"><div><b>Скинути гру</b><small>Почати нове життя з €0.</small></div><button onclick="resetGame()">Скинути</button></div></div>'
+};
+function resetGame(){if(!confirm("Скинути весь прогрес і почати з нуля?"))return;money=0;energy=100;day=1;job="Без роботи";level=1;xp=0;missionDone=false;shiftsToday=0;owned=[];render();showPanel("home");toast("Нове життя почалося!");}
+function showPanel(tab){$("panel").innerHTML=panels[tab];}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");showPanel(b.dataset.tab);}));
+render();showPanel("home");
 </script></body></html>
