@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>XROS LIFE — Life Simulator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172437;--panel2:#20334a;--blue:#55aaff;--muted:#9aabc0;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,sans-serif}
+.app{max-width:760px;margin:auto;min-height:100vh;background:#101b2b;display:flex;flex-direction:column}
+header{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center;background:#101827;border-bottom:1px solid #26384d}
+.logo{font-size:22px;font-weight:900;letter-spacing:1.5px}.sub{font-size:9px;color:#75baff;letter-spacing:2px;margin-top:3px}.pill{border:1px solid #35516d;border-radius:20px;padding:6px 10px;color:#a9d6ff;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px;background:#142135}.stat{background:#1d3047;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:17px}
+.scene{position:relative;min-height:410px;overflow:hidden;background:linear-gradient(180deg,#233d5b 0%,#49627a 50%,#182b40 100%)}
+.window{position:absolute;inset:18px 12px 100px;border:8px solid #1b2b3c;border-bottom-width:13px;border-radius:7px;background:linear-gradient(#253e60,#9a8290 60%,#e0a77c);overflow:hidden}
+.skyline{position:absolute;bottom:0;left:0;right:0;height:65%;background:linear-gradient(90deg,transparent 0 4%,#23364a 4% 12%,transparent 12% 18%,#30465c 18% 28%,transparent 28% 34%,#1e344c 34% 45%,transparent 45% 51%,#334b62 51% 64%,transparent 64% 70%,#20374e 70% 82%,transparent 82% 88%,#344b61 88% 100%);clip-path:polygon(0 30%,8% 30%,8% 0,17% 0,17% 45%,27% 45%,27% 15%,38% 15%,38% 40%,48% 40%,48% 5%,61% 5%,61% 32%,70% 32%,70% 0,82% 0,82% 38%,91% 38%,91% 12%,100% 12%,100% 100%,0 100%)}
+.cityglow{position:absolute;bottom:12%;left:0;right:0;height:3px;background:#ffc58c;box-shadow:0 0 25px 8px #f4a87966}
+.room{position:absolute;bottom:0;left:0;right:0;height:115px;background:linear-gradient(165deg,#33465a,#17283c);clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)}
+.sofa{position:absolute;bottom:26px;left:6%;width:32%;height:72px;background:#263d54;border-radius:18px 18px 7px 7px;box-shadow:inset 0 10px #3a526a}
+.sofa:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:12px;background:#17283b;border-radius:5px}
+.plant{position:absolute;bottom:78px;right:8%;width:35px;height:85px;border-bottom:30px solid #253e3c}
+.plant:before{content:"";position:absolute;left:13px;top:0;width:10px;height:68px;background:#345d4c;border-radius:100% 0}
+.plant:after{content:"";position:absolute;left:-4px;top:18px;width:42px;height:35px;background:#426c53;border-radius:50% 50% 10% 10%}
+.character{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:190px;height:330px;filter:drop-shadow(0 12px 12px #07111c88)}
+.character svg{width:100%;height:100%}
+.scene-label{position:absolute;top:13px;left:14px;background:#0e1b2bcc;border:1px solid #ffffff25;border-radius:9px;padding:7px 10px;font-size:11px}
+.person{padding:14px 16px;background:#17283b;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.person h2{margin:0;font-size:19px;letter-spacing:1px}.muted{color:var(--muted);font-size:12px}.mood{color:#c8e4ff;font-size:12px;margin-top:4px}
+.energy{height:6px;background:#33475d;border-radius:9px;overflow:hidden;margin-top:7px;width:130px}.energy span{display:block;height:100%;background:#57b5ff}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:14px 16px}
+button{border:0;border-radius:12px;padding:12px;background:#263d57;color:white;font-weight:700;font-size:13px;cursor:pointer}button.primary{background:linear-gradient(135deg,#2687d8,#4266ca)}button:disabled{opacity:.4}
+.section{padding:0 16px 16px}.section h3{font-size:13px;margin:4px 0 10px;color:#c6d9ed}
+.nav{position:sticky;bottom:0;background:#101827;border-top:1px solid #293b50;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{background:transparent;color:#9eafc3;padding:8px 2px;font-size:10px;border-radius:9px}.nav button.active{background:#233b56;color:#fff}.nav span{display:block;font-size:18px;margin-bottom:3px}
+#panel{padding:15px 16px 20px;min-height:140px}.card{background:#1d3047;border:1px solid #304760;border-radius:13px;padding:13px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.card small{color:var(--muted);display:block;margin-top:4px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#e8f4ff;color:#12243a;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(min-width:600px){.scene{min-height:470px}.character{height:370px;width:215px}.window{inset:20px 22px 110px}}
+</style></head>
+<body><main class="app">
+<header><div><div class="logo">XROS LIFE</div><div class="sub">YOUR LIFE. YOUR RULES.</div></div><div class="pill">● LIFE SIMULATOR</div></header>
+<div class="stats"><div class="stat"><small>БАЛАНС</small><b id="money">1 200 €</b></div><div class="stat"><small>ДЕНЬ</small><b id="day">01</b></div><div class="stat"><small>ЕНЕРГІЯ</small><b id="energyText">85%</b><div class="energy"><span id="energyBar" style="width:85%"></span></div></div></div>
+<section class="scene"><div class="window"><div class="skyline"></div><div class="cityglow"></div></div><div class="room"></div><div class="sofa"></div><div class="plant"></div><div class="scene-label">⌂ МОЯ КВАРТИРА · РАНОК</div>
+<div class="character"><svg viewBox="0 0 190 330" xmlns="http://www.w3.org/2000/svg"><ellipse cx="95" cy="316" rx="49" ry="9" fill="#07111b88"/><path d="M56 178 Q44 202 43 282 L74 287 L94 221 L112 287 L147 282 Q145 207 132 178Z" fill="#151e2a"/><path d="M55 180 Q95 154 135 180 L151 272 L39 272Z" fill="#202c3b"/><path d="M82 176 L95 207 L109 176 L101 170 L95 184 L89 170Z" fill="#dbe4ed"/><path d="M82 125 L82 171 Q95 190 108 171 L108 125Z" fill="#c98e6d"/><ellipse cx="95" cy="91" rx="38" ry="46" fill="#d9a17f"/><path d="M57 92 Q49 45 93 41 Q140 38 134 94 L124 73 Q101 60 72 77 L64 104Z" fill="#302b2a"/><path d="M64 82 Q74 67 91 73 Q109 65 127 79 L129 92 Q107 82 94 86 Q78 81 63 97Z" fill="#3b302d"/><path d="M73 97 Q82 91 89 97 M102 97 Q111 91 119 97" stroke="#382c28" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="82" cy="102" rx="3.5" ry="4" fill="#202630"/><ellipse cx="111" cy="102" rx="3.5" ry="4" fill="#202630"/><path d="M91 119 Q96 123 101 119" stroke="#8d4e48" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M57 188 L32 240 L43 248 L73 209 M133 188 L158 239 L147 248 L117 209" stroke="#d9a17f" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M42 271 L37 311 Q56 322 79 313 L85 271 M105 271 L111 313 Q132 322 153 311 L147 271" fill="#101722"/><path d="M37 307 Q53 314 79 308 L82 323 L31 323 Q27 315 37 307 M111 308 Q132 315 153 307 Q164 315 159 323 L111 323Z" fill="#e4e9ef"/><path d="M84 190 L95 207 L106 190" fill="none" stroke="#5da9ed" stroke-width="3"/></svg></div></section>
+<div class="person"><div><h2>МАКС</h2><div class="muted" id="jobLabel">Початківець · Рівень 1</div><div class="mood" id="mood">😊 Гарний настрій</div></div><div style="text-align:right"><div class="muted">ЕНЕРГІЯ</div><b id="energySmall">85 / 100</b></div></div>
+<div id="panel"><div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="actions"><button class="primary" onclick="work()">💼 Піти на роботу</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div></div></div>
+<nav class="nav"><button class="active" data-tab="home"><span>⌂</span>Головна</button><button data-tab="work"><span>▣</span>Робота</button><button data-tab="shop"><span>◇</span>Магазин</button><button data-tab="profile"><span>☺</span>Профіль</button><button data-tab="settings"><span>⚙</span>Налаштування</button></nav>
+</main><div class="toast" id="toast"></div>
+<script>
+let money=1200,energy=85,day=1,job="Початківець",missionDone=false;
+const $=id=>document.getElementById(id);
+function render(){ $("money").textContent=money.toLocaleString("uk-UA")+" €";$("day").textContent=String(day).padStart(2,"0");$("energyText").textContent=energy+"%";$("energySmall").textContent=energy+" / 100";$("energyBar").style.width=energy+"%";$("jobLabel").textContent=job+" · Рівень 1";$("mood").textContent=energy<30?"😴 Макс втомився":energy>75?"😊 Гарний настрій":"🙂 Нормальний настрій";}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function work(){if(energy<20)return toast("Максу потрібно відпочити.");money+=250;energy-=20;job="Працівник";render();toast("Зміна завершена: +250 €");}
+function rest(){energy=Math.min(100,energy+30);render();toast("Макс відпочив. Енергія відновлена.");}
+function mission(){if(missionDone)return toast("Завдання вже виконано.");if(money<1450)return toast("Спочатку зароби 250 € на роботі.");money+=150;missionDone=true;render();toast("Завдання виконано: бонус +150 €");}
+function nextDay(){day++;energy=Math.min(100,energy+20);render();toast("Новий день почався!");}
+const panels={home:'<div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="actions"><button class="primary" onclick="work()">💼 Піти на роботу</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div></div>',work:'<div class="section"><h3>РОБОТА ТА КАРʼЄРА</h3><div class="card"><div><b>Працівник магазину</b><small>250 € за зміну · 20 енергії</small></div><button onclick="work()">Працювати</button></div><div class="card"><div><b>Дизайнер</b><small>400 € за зміну · поки недоступно</small></div><button disabled>Закрито</button></div></div>',shop:'<div class="section"><h3>МАГАЗИН</h3><div class="card"><div><b>Стильний одяг</b><small>500 €</small></div><button onclick="buy(500,\'Новий одяг придбано!\')">Купити</button></div><div class="card"><div><b>Перший автомобіль</b><small>8 000 €</small></div><button disabled>Пізніше</button></div><div class="card"><div><b>Квартира з видом на місто</b><small>15 000 €</small></div><button disabled>Пізніше</button></div></div>',profile:'<div class="section"><h3>ПРОФІЛЬ МАКСА</h3><div class="card"><div><b>Макс</b><small>Початок великої історії</small></div><span>⭐ 1 рівень</span></div><div class="card"><div><b>Мета</b><small>Стати успішним і побудувати власне життя</small></div>🎯</div></div>',settings:'<div class="section"><h3>НАЛАШТУВАННЯ</h3><div class="card"><div><b>Звук</b><small>Ігрові звуки</small></div><button onclick="toast(\'Налаштування звуку додамо пізніше\')">Налаштувати</button></div><div class="card"><div><b>Мова</b><small>Українська</small></div><span>UA</span></div></div>'};
+function buy(cost,msg){if(money<cost)return toast("Недостатньо грошей.");money-=cost;render();toast(msg);}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("panel").innerHTML=panels[b.dataset.tab];}));
+render();
+</script></body></html>
