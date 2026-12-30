@@ -34,12 +34,56 @@ button{border:0;border-radius:12px;padding:12px;background:#263d57;color:white;f
 #panel{padding:15px 16px 20px;min-height:140px}.card{background:#1d3047;border:1px solid #304760;border-radius:13px;padding:13px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.card small{color:var(--muted);display:block;margin-top:4px}
 .toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#e8f4ff;color:#12243a;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
 @media(min-width:600px){.scene{min-height:470px}.character{height:370px;width:215px}.window{inset:20px 22px 110px}}
+
+/* Premium XROS LIFE refresh */
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#172842;--blue:#168bff;--muted:#a8b8ce}
+body{background:#070b14;background-image:radial-gradient(ellipse at 50% 0%,#18385d 0%,#080d18 65%)}
+.app{max-width:1440px;background:linear-gradient(145deg,#101827ee,#080e1a);border-left:1px solid #263d5a;border-right:1px solid #263d5a;box-shadow:0 0 90px #0009}
+header{padding:15px 26px;background:#080e1bef;border-bottom:1px solid #30445e}
+.logo{font-size:30px;font-style:italic;letter-spacing:2px;text-shadow:0 0 22px #238fff66}
+.sub{font-size:10px;letter-spacing:3px}
+.pill{background:#102746;border-color:#3475b5;color:#8dccff}
+.stats{grid-template-columns:repeat(3,minmax(100px,190px));justify-content:end;padding:12px 26px;background:#0d1728}
+.stat{background:linear-gradient(145deg,#1b304b,#111e31);border:1px solid #344d6a}
+.scene{min-height:620px;background:linear-gradient(180deg,#263d5c,#78677c 46%,#17283d);isolation:isolate}
+.window{inset:18px 20px 112px;border:10px solid #17283b;background:linear-gradient(180deg,#344d85,#7778a2 60%,#e0a37e);box-shadow:0 0 35px #0a162b99}
+.window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#1a2c46 49.5% 50.5%,transparent 50.5%),linear-gradient(180deg,transparent 49%,#1a2c46 49% 51%,transparent 51%);opacity:.8}
+.skyline{height:76%}.cityglow{box-shadow:0 0 45px 15px #f4a87988}
+.room{height:155px;background:linear-gradient(165deg,#596276,#1b2a40);z-index:1}
+.sofa{z-index:2;bottom:32px;left:8%;width:30%;height:90px;background:linear-gradient(135deg,#45536a,#1b2a40);box-shadow:inset 0 10px #627087,0 12px 18px #080d1888}
+.plant{z-index:2;right:9%;bottom:105px;transform:scale(1.35)}
+.scene-label{z-index:5;top:18px;left:25px;background:#0a1425d9;border:1px solid #6b91b9;padding:9px 13px;font-weight:800;letter-spacing:1px}
+.character{z-index:4;width:260px;height:490px;bottom:0;filter:drop-shadow(0 16px 18px #050a13cc)}
+.person{background:linear-gradient(90deg,#17263b,#0f1a2b);border-block:1px solid #344a66;padding:17px 26px}
+.person h2{font-size:23px;letter-spacing:2px}
+button{border:1px solid #3b5879;background:linear-gradient(145deg,#263d59,#17283d);box-shadow:0 5px 15px #02071155}
+button.primary{background:linear-gradient(120deg,#087cff,#2456d7);border-color:#62b7ff;box-shadow:0 0 22px #087cff66}
+.nav{z-index:10;background:#091322f5;border-top:1px solid #35506e}
+.nav button.active{background:#123d70;color:#fff;box-shadow:inset 0 0 0 1px #3d9cff}
+#panel{background:#0d1726}.card{background:linear-gradient(145deg,#1c3049,#111e30);border-color:#344c68}
+@media(min-width:900px){.scene{min-height:660px}.character{left:49%;width:310px;height:570px}.nav{position:absolute;top:160px;left:max(calc((100vw - 1440px)/2 + 22px),22px);width:190px;display:flex;flex-direction:column;gap:8px;padding:0;background:transparent;border:0}.nav button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;font-size:15px;background:#101b2edc;border:1px solid #344d6b;border-radius:12px}.nav span{display:inline-block;width:25px;margin:0;font-size:21px}#panel{padding-left:220px;min-height:170px}.person{padding-left:240px}.scene-label{left:235px}}
+@media(max-width:899px){.scene{min-height:490px}.character{width:220px;height:390px}.window{inset:16px 10px 95px}.stats{padding:10px;gap:6px}.stat{padding:8px}.stat b{font-size:16px}}
+@media(max-width:420px){.character{width:195px;height:360px}.logo{font-size:24px}.pill{font-size:9px}.scene{min-height:450px}}
 </style></head>
 <body><main class="app">
 <header><div><div class="logo">XROS LIFE</div><div class="sub">YOUR LIFE. YOUR RULES.</div></div><div class="pill">● LIFE SIMULATOR</div></header>
 <div class="stats"><div class="stat"><small>БАЛАНС</small><b id="money">1 200 €</b></div><div class="stat"><small>ДЕНЬ</small><b id="day">01</b></div><div class="stat"><small>ЕНЕРГІЯ</small><b id="energyText">85%</b><div class="energy"><span id="energyBar" style="width:85%"></span></div></div></div>
 <section class="scene"><div class="window"><div class="skyline"></div><div class="cityglow"></div></div><div class="room"></div><div class="sofa"></div><div class="plant"></div><div class="scene-label">⌂ МОЯ КВАРТИРА · РАНОК</div>
-<div class="character"><svg viewBox="0 0 190 330" xmlns="http://www.w3.org/2000/svg"><ellipse cx="95" cy="316" rx="49" ry="9" fill="#07111b88"/><path d="M56 178 Q44 202 43 282 L74 287 L94 221 L112 287 L147 282 Q145 207 132 178Z" fill="#151e2a"/><path d="M55 180 Q95 154 135 180 L151 272 L39 272Z" fill="#202c3b"/><path d="M82 176 L95 207 L109 176 L101 170 L95 184 L89 170Z" fill="#dbe4ed"/><path d="M82 125 L82 171 Q95 190 108 171 L108 125Z" fill="#c98e6d"/><ellipse cx="95" cy="91" rx="38" ry="46" fill="#d9a17f"/><path d="M57 92 Q49 45 93 41 Q140 38 134 94 L124 73 Q101 60 72 77 L64 104Z" fill="#302b2a"/><path d="M64 82 Q74 67 91 73 Q109 65 127 79 L129 92 Q107 82 94 86 Q78 81 63 97Z" fill="#3b302d"/><path d="M73 97 Q82 91 89 97 M102 97 Q111 91 119 97" stroke="#382c28" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="82" cy="102" rx="3.5" ry="4" fill="#202630"/><ellipse cx="111" cy="102" rx="3.5" ry="4" fill="#202630"/><path d="M91 119 Q96 123 101 119" stroke="#8d4e48" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M57 188 L32 240 L43 248 L73 209 M133 188 L158 239 L147 248 L117 209" stroke="#d9a17f" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M42 271 L37 311 Q56 322 79 313 L85 271 M105 271 L111 313 Q132 322 153 311 L147 271" fill="#101722"/><path d="M37 307 Q53 314 79 308 L82 323 L31 323 Q27 315 37 307 M111 308 Q132 315 153 307 Q164 315 159 323 L111 323Z" fill="#e4e9ef"/><path d="M84 190 L95 207 L106 190" fill="none" stroke="#5da9ed" stroke-width="3"/></svg></div></section>
+<div class="character"><svg viewBox="0 0 240 500" xmlns="http://www.w3.org/2000/svg" aria-label="Макс у чорному одязі XROS">
+<defs><linearGradient id="hood" x2="1" y2="1"><stop stop-color="#293445"/><stop offset=".5" stop-color="#101722"/><stop offset="1" stop-color="#050a12"/></linearGradient><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#f0bd9b"/><stop offset="1" stop-color="#b9785c"/></linearGradient></defs>
+<ellipse cx="120" cy="484" rx="76" ry="12" fill="#030811" opacity=".65"/>
+<path d="M78 300 L145 300 L139 418 L128 457 L94 457 L94 408 L88 350Z" fill="#202b3b"/><path d="M145 300 L181 305 L169 414 L177 458 L142 458 L130 412 L126 346Z" fill="#111a28"/>
+<path d="M94 437 L130 437 L131 463 L151 480 L83 480 L94 461Z M145 438 L177 438 L181 463 L201 480 L139 480 L145 459Z" fill="#090f18"/><path d="M84 474 Q115 479 151 473 L158 487 L80 487Z M141 474 Q170 480 201 474 L208 487 L139 487Z" fill="#e7edf4"/>
+<path d="M103 125 L103 159 Q120 177 139 157 L137 122Z" fill="url(#skin)"/>
+<path d="M83 158 Q60 161 48 183 L28 271 Q23 292 43 300 L71 305 L78 371 Q119 389 164 370 L171 305 L199 297 Q215 290 207 270 L188 186 Q177 162 150 157 L137 145 Q121 165 103 145Z" fill="url(#hood)"/>
+<path d="M92 153 Q120 185 149 153 L161 176 Q145 201 120 202 Q93 198 79 176Z" fill="#263346" stroke="#3b485b" stroke-width="2"/><path d="M104 174 L107 229 M136 174 L133 229" stroke="#aab8c8" stroke-width="2"/>
+<path d="M49 190 L30 265 Q26 282 44 288 L58 281 L77 218 M188 190 L209 263 Q215 281 196 288 L183 279 L164 218" fill="#111a27" stroke="#303e50" stroke-width="4"/><path d="M38 278 L54 284 L48 303 Q37 308 31 294Z M195 279 L210 275 L218 294 Q211 307 199 302Z" fill="url(#skin)"/>
+<text x="120" y="239" text-anchor="middle" fill="#f3f6fb" font-size="13" font-weight="900">XROS</text><path d="M42 207 L55 213 L47 236 L35 232Z M187 207 L200 213 L208 232 L196 236Z" fill="#e8eef6"/>
+<path d="M79 65 Q80 29 120 27 Q163 31 163 75 L157 119 Q150 151 121 159 Q91 151 83 120Z" fill="url(#skin)"/><ellipse cx="79" cy="96" rx="9" ry="16" fill="#c98d70"/><ellipse cx="162" cy="96" rx="9" ry="16" fill="#c98d70"/>
+<path d="M79 91 Q61 60 81 37 Q87 15 112 22 Q128 9 145 26 Q169 31 166 62 L160 91 L151 67 Q137 62 130 49 Q119 65 99 62 Q92 78 79 91Z" fill="#211d1e"/><g fill="#382a27"><circle cx="87" cy="37" r="13"/><circle cx="103" cy="27" r="13"/><circle cx="120" cy="24" r="14"/><circle cx="139" cy="31" r="13"/><circle cx="154" cy="46" r="12"/><circle cx="96" cy="48" r="11"/><circle cx="120" cy="43" r="12"/><circle cx="143" cy="49" r="10"/></g>
+<path d="M84 78 Q98 60 111 66 Q126 72 139 60 Q151 62 158 80" fill="none" stroke="#594039" stroke-width="5" stroke-linecap="round"/><path d="M91 91 Q103 84 112 91 M130 91 Q142 84 151 91" stroke="#49312b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="103" cy="101" rx="5" ry="4" fill="#202b34"/><ellipse cx="140" cy="101" rx="5" ry="4" fill="#202b34"/><circle cx="104" cy="100" r="1.5" fill="#fff"/><circle cx="141" cy="100" r="1.5" fill="#fff"/><path d="M121 102 L116 119 L123 121 M108 135 Q121 141 135 133" stroke="#854e48" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M70 304 L96 310 L91 343 L68 340Z M148 304 L172 302 L176 338 L151 343Z" fill="#1b2737" stroke="#3b4b60"/><text x="120" y="357" text-anchor="middle" fill="#b9c9dc" font-size="8" font-weight="800">XROS LIFE</text>
+</svg></div></section>
 <div class="person"><div><h2>МАКС</h2><div class="muted" id="jobLabel">Початківець · Рівень 1</div><div class="mood" id="mood">😊 Гарний настрій</div></div><div style="text-align:right"><div class="muted">ЕНЕРГІЯ</div><b id="energySmall">85 / 100</b></div></div>
 <div id="panel"><div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="actions"><button class="primary" onclick="work()">💼 Піти на роботу</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div></div></div>
 <nav class="nav"><button class="active" data-tab="home"><span>⌂</span>Головна</button><button data-tab="work"><span>▣</span>Робота</button><button data-tab="shop"><span>◇</span>Магазин</button><button data-tab="profile"><span>☺</span>Профіль</button><button data-tab="settings"><span>⚙</span>Налаштування</button></nav>
