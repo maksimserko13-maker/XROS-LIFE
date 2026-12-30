@@ -69,20 +69,52 @@ button.primary{background:linear-gradient(120deg,#087cff,#2456d7);border-color:#
 <header><div><div class="logo">XROS LIFE</div><div class="sub">YOUR LIFE. YOUR RULES.</div></div><div class="pill">● LIFE SIMULATOR</div></header>
 <div class="stats"><div class="stat"><small>БАЛАНС</small><b id="money">1 200 €</b></div><div class="stat"><small>ДЕНЬ</small><b id="day">01</b></div><div class="stat"><small>ЕНЕРГІЯ</small><b id="energyText">85%</b><div class="energy"><span id="energyBar" style="width:85%"></span></div></div></div>
 <section class="scene"><div class="window"><div class="skyline"></div><div class="cityglow"></div></div><div class="room"></div><div class="sofa"></div><div class="plant"></div><div class="scene-label">⌂ МОЯ КВАРТИРА · РАНОК</div>
-<div class="character"><svg viewBox="0 0 240 500" xmlns="http://www.w3.org/2000/svg" aria-label="Макс у чорному одязі XROS">
-<defs><linearGradient id="hood" x2="1" y2="1"><stop stop-color="#293445"/><stop offset=".5" stop-color="#101722"/><stop offset="1" stop-color="#050a12"/></linearGradient><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#f0bd9b"/><stop offset="1" stop-color="#b9785c"/></linearGradient></defs>
-<ellipse cx="120" cy="484" rx="76" ry="12" fill="#030811" opacity=".65"/>
-<path d="M78 300 L145 300 L139 418 L128 457 L94 457 L94 408 L88 350Z" fill="#202b3b"/><path d="M145 300 L181 305 L169 414 L177 458 L142 458 L130 412 L126 346Z" fill="#111a28"/>
-<path d="M94 437 L130 437 L131 463 L151 480 L83 480 L94 461Z M145 438 L177 438 L181 463 L201 480 L139 480 L145 459Z" fill="#090f18"/><path d="M84 474 Q115 479 151 473 L158 487 L80 487Z M141 474 Q170 480 201 474 L208 487 L139 487Z" fill="#e7edf4"/>
-<path d="M103 125 L103 159 Q120 177 139 157 L137 122Z" fill="url(#skin)"/>
-<path d="M83 158 Q60 161 48 183 L28 271 Q23 292 43 300 L71 305 L78 371 Q119 389 164 370 L171 305 L199 297 Q215 290 207 270 L188 186 Q177 162 150 157 L137 145 Q121 165 103 145Z" fill="url(#hood)"/>
-<path d="M92 153 Q120 185 149 153 L161 176 Q145 201 120 202 Q93 198 79 176Z" fill="#263346" stroke="#3b485b" stroke-width="2"/><path d="M104 174 L107 229 M136 174 L133 229" stroke="#aab8c8" stroke-width="2"/>
-<path d="M49 190 L30 265 Q26 282 44 288 L58 281 L77 218 M188 190 L209 263 Q215 281 196 288 L183 279 L164 218" fill="#111a27" stroke="#303e50" stroke-width="4"/><path d="M38 278 L54 284 L48 303 Q37 308 31 294Z M195 279 L210 275 L218 294 Q211 307 199 302Z" fill="url(#skin)"/>
-<text x="120" y="239" text-anchor="middle" fill="#f3f6fb" font-size="13" font-weight="900">XROS</text><path d="M42 207 L55 213 L47 236 L35 232Z M187 207 L200 213 L208 232 L196 236Z" fill="#e8eef6"/>
-<path d="M79 65 Q80 29 120 27 Q163 31 163 75 L157 119 Q150 151 121 159 Q91 151 83 120Z" fill="url(#skin)"/><ellipse cx="79" cy="96" rx="9" ry="16" fill="#c98d70"/><ellipse cx="162" cy="96" rx="9" ry="16" fill="#c98d70"/>
-<path d="M79 91 Q61 60 81 37 Q87 15 112 22 Q128 9 145 26 Q169 31 166 62 L160 91 L151 67 Q137 62 130 49 Q119 65 99 62 Q92 78 79 91Z" fill="#211d1e"/><g fill="#382a27"><circle cx="87" cy="37" r="13"/><circle cx="103" cy="27" r="13"/><circle cx="120" cy="24" r="14"/><circle cx="139" cy="31" r="13"/><circle cx="154" cy="46" r="12"/><circle cx="96" cy="48" r="11"/><circle cx="120" cy="43" r="12"/><circle cx="143" cy="49" r="10"/></g>
-<path d="M84 78 Q98 60 111 66 Q126 72 139 60 Q151 62 158 80" fill="none" stroke="#594039" stroke-width="5" stroke-linecap="round"/><path d="M91 91 Q103 84 112 91 M130 91 Q142 84 151 91" stroke="#49312b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="103" cy="101" rx="5" ry="4" fill="#202b34"/><ellipse cx="140" cy="101" rx="5" ry="4" fill="#202b34"/><circle cx="104" cy="100" r="1.5" fill="#fff"/><circle cx="141" cy="100" r="1.5" fill="#fff"/><path d="M121 102 L116 119 L123 121 M108 135 Q121 141 135 133" stroke="#854e48" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M70 304 L96 310 L91 343 L68 340Z M148 304 L172 302 L176 338 L151 343Z" fill="#1b2737" stroke="#3b4b60"/><text x="120" y="357" text-anchor="middle" fill="#b9c9dc" font-size="8" font-weight="800">XROS LIFE</text>
+<div class="character"><svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Персонаж Макс">
+<defs>
+ <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#344154"/><stop offset=".48" stop-color="#182333"/><stop offset="1" stop-color="#090f19"/></linearGradient>
+ <linearGradient id="pants" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#263345"/><stop offset=".5" stop-color="#111b29"/><stop offset="1" stop-color="#263345"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f2c5a5"/><stop offset="1" stop-color="#bd8065"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#293548"/><stop offset="1" stop-color="#080d15"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="151" cy="500" rx="91" ry="13" fill="#030811" opacity=".72" filter="url(#soft)"/>
+<!-- legs and sneakers -->
+<path d="M104 316 Q104 360 109 397 L103 455 Q101 468 111 474 L144 474 Q151 466 147 452 L154 397 L161 333Z" fill="url(#pants)"/>
+<path d="M161 326 L203 319 Q207 366 198 405 L204 454 Q204 468 194 475 L161 475 Q153 468 158 451 L155 400Z" fill="#111a28"/>
+<path d="M108 448 Q125 455 148 449 L149 466 Q155 476 174 483 Q182 488 176 496 L91 496 Q82 491 91 482 L106 468Z" fill="url(#shoe)"/>
+<path d="M162 449 Q182 455 202 448 L205 467 Q211 478 229 484 Q239 491 231 497 L151 497 Q143 491 151 482 L161 468Z" fill="url(#shoe)"/>
+<path d="M91 489 Q128 493 176 489 M151 490 Q193 494 232 490" fill="none" stroke="#718096" stroke-width="3" opacity=".7"/>
+<path d="M116 460 L139 461 M174 460 L195 460" stroke="#53647a" stroke-width="2"/>
+<!-- neck -->
+<path d="M127 133 L127 170 Q151 188 176 168 L173 129Z" fill="url(#face)"/>
+<!-- jacket torso -->
+<path d="M116 158 Q95 158 79 174 Q62 194 64 244 L72 323 Q111 347 154 342 Q198 346 231 321 L237 237 Q235 190 210 173 Q194 160 177 157 L169 146 Q151 169 128 147Z" fill="url(#jacket)" stroke="#3b4a5d" stroke-width="2"/>
+<path d="M126 157 Q149 183 177 157 L190 180 Q173 202 151 203 Q129 199 113 180Z" fill="#263448" stroke="#46556a" stroke-width="2"/>
+<path d="M151 201 L151 316" stroke="#536176" stroke-width="2" opacity=".8"/>
+<path d="M132 202 L139 222 L132 238 M170 202 L163 222 L170 238" fill="none" stroke="#68788c" stroke-width="2"/>
+<path d="M91 190 Q107 207 105 238 L99 306 M211 190 Q194 211 198 240 L204 307" fill="none" stroke="#405066" stroke-width="3"/>
+<path d="M75 250 Q105 265 116 258 M187 258 Q208 267 228 250" fill="none" stroke="#0a111c" stroke-width="5" opacity=".55"/>
+<!-- arms relaxed at sides -->
+<path d="M81 180 Q65 187 59 213 L42 292 Q39 309 54 315 L72 318 Q83 311 81 297 L99 232Z" fill="url(#jacket)" stroke="#354459" stroke-width="2"/>
+<path d="M216 181 Q234 190 240 217 L257 291 Q260 308 245 315 L227 319 Q216 312 219 297 L199 231Z" fill="url(#jacket)" stroke="#354459" stroke-width="2"/>
+<path d="M44 294 Q57 301 75 299 L73 328 Q65 342 52 335 Q42 327 44 314Z M228 299 Q245 300 258 293 L260 315 Q260 330 247 337 Q234 342 227 328Z" fill="url(#face)"/>
+<path d="M47 309 Q58 315 72 312 M232 312 Q246 315 256 308" stroke="#a66d58" stroke-width="2" fill="none"/>
+<!-- head and ears -->
+<path d="M106 68 Q107 29 151 27 Q196 29 198 70 L191 122 Q182 154 151 160 Q119 153 111 123Z" fill="url(#face)"/>
+<ellipse cx="106" cy="99" rx="9" ry="15" fill="#c98b70"/><ellipse cx="198" cy="99" rx="9" ry="15" fill="#c98b70"/>
+<!-- hair silhouette -->
+<path d="M105 99 Q91 72 102 48 Q109 19 139 22 Q156 10 177 24 Q204 31 204 62 L197 99 L188 77 Q173 73 164 57 Q148 76 126 69 Q119 86 105 99Z" fill="#201c1c"/>
+<path d="M105 67 Q107 35 132 32 Q146 17 161 33 Q181 29 193 52 Q180 46 171 51 Q157 44 148 57 Q130 51 119 72Z" fill="#392b27"/>
+<path d="M108 77 Q122 62 138 67 M164 65 Q181 60 194 78" fill="none" stroke="#49332d" stroke-width="5" stroke-linecap="round"/>
+<!-- face details -->
+<path d="M119 94 Q132 87 143 94 M161 94 Q174 87 185 94" fill="none" stroke="#49332d" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="132" cy="103" rx="5" ry="4" fill="#202a31"/><ellipse cx="174" cy="103" rx="5" ry="4" fill="#202a31"/>
+<circle cx="133" cy="102" r="1.5" fill="#fff"/><circle cx="175" cy="102" r="1.5" fill="#fff"/>
+<path d="M153 104 L148 121 L155 123" fill="none" stroke="#a96e5c" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M139 137 Q152 143 166 136" fill="none" stroke="#874e49" stroke-width="2.5" stroke-linecap="round"/>
+<!-- subtle clothing seams, no logos or lettering -->
+<path d="M81 221 L96 226 L89 246 M220 221 L205 226 L212 246" fill="none" stroke="#718198" stroke-width="2" opacity=".55"/>
+<path d="M115 319 Q151 330 188 319" fill="none" stroke="#080f19" stroke-width="4" opacity=".6"/>
 </svg></div></section>
 <div class="person"><div><h2>МАКС</h2><div class="muted" id="jobLabel">Початківець · Рівень 1</div><div class="mood" id="mood">😊 Гарний настрій</div></div><div style="text-align:right"><div class="muted">ЕНЕРГІЯ</div><b id="energySmall">85 / 100</b></div></div>
 <div id="panel"><div class="section"><h3>ТВОЇ МОЖЛИВОСТІ</h3><div class="actions"><button class="primary" onclick="work()">💼 Піти на роботу</button><button onclick="rest()">🛋 Відпочити</button><button onclick="mission()">🎯 Завдання дня</button><button onclick="nextDay()">🌙 Наступний день</button></div></div></div>
